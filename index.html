@@ -1,692 +1,707 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abdullah Kablan - CV</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#3B82F6',
-                        secondary: '#1E40AF',
-                        dark: '#1F2937'
-                    }
-                }
-            }
-        }
-    </script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdullah Kablan | KABLANTECH Kurucusu</title>
+<meta name="description" content="Abdullah Kablan, KABLANTECH kurucusu ve yazılım mühendisi. İşletmeler için web, mobil, QR menü ve yapay zekâ destekli yazılım çözümleri.">
+<meta property="og:title" content="Abdullah Kablan | KABLANTECH Kurucusu">
+<meta property="og:description" content="İşletmeler için web, mobil, QR menü ve yapay zekâ destekli yazılım çözümleri.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abdullahkablan.com/">
+<meta property="og:image" content="https://abdullahkablan.com/images/kablantech-logo.png">
+<meta name="theme-color" content="#070B14">
+<link rel="icon" type="image/png" href="images/kablantech-icon.png">
+<link rel="apple-touch-icon" href="images/kablantech-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{
+  --ink:#070B14; --ink-2:#0D1526; --ink-line:#1B2740;
+  --blue:#1463FF; --blue-d:#0F4FD6;
+  --cyan:#12BDF5; --cyan-l:#7AD8FF; --silver:#CDD2D9;
+  --bg:#F4F6F9; --paper:#FFFFFF;
+  --text:#16202D; --muted:#566273; --line:#DDE3EB;
+  --r-s:6px; --r-m:10px; --r-l:16px;
+  --wrap:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:"Schibsted Grotesk",system-ui,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:var(--r-s);font-weight:600;font-size:16px;border:1px solid transparent;transition:background .2s,border-color .2s,color .2s}
+.btn-primary{background:linear-gradient(100deg,var(--blue),#0E9BF0);color:#fff}
+.btn-primary:hover{background:linear-gradient(100deg,var(--blue-d),#0A86D4)}
+.btn-ghost{border-color:rgba(255,255,255,.28);color:#fff}
+.btn-ghost:hover{border-color:#fff}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--ink-2)}
+
+/* Nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(14,26,43,.94);backdrop-filter:blur(10px);border-color:var(--ink-line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff}
+.brand-mark{width:46px;height:auto}
+.brand-name{font-weight:700;font-size:17px;line-height:1.1}
+.brand-name small{display:block;font-weight:500;font-size:13px;color:var(--silver)}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a{color:#C4CFDD;font-size:15px;font-weight:500;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav-links .btn{padding:10px 18px;font-size:15px;color:#fff}
+.menu-btn{display:none;background:none;border:0;color:#fff;font-size:22px;padding:6px}
+@media (max-width:900px){
+  .menu-btn{display:block}
+  .nav-links{position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--ink);border-bottom:1px solid var(--ink-line);padding:8px 24px 20px;display:none}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:12px 0;border-bottom:1px solid var(--ink-line)}
+  .nav-links .btn{margin-top:14px;justify-content:center;border:0}
+}
+
+/* Hero */
+.hero{background:var(--ink);color:#fff;padding:150px 0 0;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:900px;height:900px;right:-300px;top:-380px;background:radial-gradient(closest-side,rgba(20,99,255,.28),transparent);pointer-events:none}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--ink-line) 1px,transparent 1px),linear-gradient(90deg,var(--ink-line) 1px,transparent 1px);background-size:72px 72px;opacity:.35;mask-image:linear-gradient(180deg,#000 0%,transparent 85%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:64px;align-items:end}
+.hero-role{display:inline-flex;align-items:center;gap:10px;color:var(--cyan-l);font-weight:600;font-size:16px;margin-bottom:28px}
+.hero-role::before{content:"";width:28px;height:2px;background:var(--cyan)}
+.hero h1{font-size:clamp(44px,6.4vw,84px);line-height:.98;letter-spacing:-.035em;font-weight:800;max-width:12ch}
+.hero-lead{margin-top:28px;font-size:19px;color:#B4BECC;max-width:52ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.hero-photo{position:relative;align-self:end}
+.hero-id{display:none}
+.hero-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-l) var(--r-l) 0 0;filter:grayscale(.15) contrast(1.05)}
+.hero-photo figcaption{position:absolute;left:-28px;bottom:36px;background:#fff;color:var(--ink);padding:16px 20px;border-radius:var(--r-m);box-shadow:0 18px 40px rgba(6,14,26,.35);border-left:4px solid var(--cyan)}
+.hero-photo figcaption strong{display:block;font-size:16px}
+.hero-photo figcaption span{font-size:14px;color:var(--muted)}
+.facts{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin-top:80px;border-top:1px solid var(--ink-line)}
+.fact{padding:28px 24px 32px 0}
+.fact+.fact{padding-left:24px;border-left:1px solid var(--ink-line)}
+.fact b{display:block;font-size:34px;font-weight:700;letter-spacing:-.02em;color:var(--cyan)}
+.fact span{color:#9FB0C6;font-size:15px}
+@media (max-width:900px){
+  .hero{padding-top:120px}
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .hero-photo,.hero-role{display:none}
+  .hero-id{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+  .hero-id img{width:60px;height:60px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:2px solid var(--cyan);padding:2px;background:var(--ink)}
+  .hero-id strong{display:block;font-size:17px;line-height:1.2}
+  .hero-id span{font-size:14px;color:var(--cyan-l)}
+  .facts{margin-top:56px}
+  .facts{grid-template-columns:1fr 1fr}
+  .fact:nth-child(3){padding-left:0;border-left:0}
+  .fact:nth-child(n+3){border-top:1px solid var(--ink-line)}
+}
+
+/* Clients marquee */
+.clients{background:var(--paper);padding:76px 0 84px;border-bottom:1px solid var(--line)}
+.clients-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.clients-head h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.025em;font-weight:800;line-height:1.1}
+.clients-head p{color:var(--muted);max-width:46ch}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);padding:6px 0 14px}
+.marquee-track{display:flex;width:max-content}
+.marquee.run .marquee-track{animation:marquee var(--dur,40s) linear infinite}
+.marquee:hover .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
+.logo-group{display:flex;gap:20px;padding-right:20px}
+.logo-tile{width:230px;height:150px;flex:0 0 auto;border:1px solid var(--line);border-radius:var(--r-m);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.logo-tile img{height:82px;width:auto;max-width:180px;object-fit:contain}
+.logo-tile img.wide{height:70px;border-radius:6px}
+.logo-tile img.nebil{height:80px;border-radius:0}
+.logo-tile small{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.logo-tile small i{font-size:11px;color:var(--blue);opacity:0;transition:opacity .2s}
+a.logo-tile:hover,a.logo-tile:focus-visible{border-color:var(--blue);box-shadow:0 10px 28px rgba(20,99,255,.14);transform:translateY(-2px)}
+a.logo-tile:hover small i,a.logo-tile:focus-visible small i{opacity:1}
+.logo-text strong{font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--ink);height:82px;display:flex;align-items:center}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){
+  .marquee{-webkit-mask-image:none;mask-image:none}
+  .marquee .marquee-track{width:auto;justify-content:center}
+  .logo-group{flex-wrap:wrap;justify-content:center;padding:0}
+}
+@media (max-width:640px){.logo-tile{width:190px;height:130px}.logo-tile img{height:68px;max-width:150px}.logo-tile img.wide{height:58px}.logo-text strong{height:68px;font-size:21px}}
+
+/* Sections */
+section.block{padding:110px 0}
+.head{max-width:700px;margin-bottom:56px}
+.head h2{font-size:clamp(32px,4vw,48px);line-height:1.08;letter-spacing:-.03em;font-weight:800}
+.head p{margin-top:16px;color:var(--muted);font-size:18px}
+
+/* About */
+.about{background:var(--paper)}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:72px}
+.about-text p{color:#3A4657;margin-bottom:18px;max-width:62ch}
+.about-text p:first-child{font-size:21px;color:var(--text);line-height:1.5}
+.about-meta{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.about-meta dt{font-size:14px;color:var(--muted)}
+.about-meta dd{font-weight:600;margin-top:4px}
+.stack{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden}
+.stack-row{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:22px 24px;align-items:start}
+.stack-row+.stack-row{border-top:1px solid var(--line)}
+.stack-row h3{font-size:15px;font-weight:600;color:var(--muted);padding-top:5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:14px;font-weight:500;padding:6px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr;gap:48px}.stack-row{grid-template-columns:1fr;gap:10px}}
+
+/* Company */
+.company{background:var(--ink);color:#fff}
+.company .head p{color:#B9C6D6}
+.company-top{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:end;margin-bottom:64px}
+.company-top .head{margin-bottom:0}
+.company-logo{width:100%;max-width:520px;height:auto;margin-bottom:8px}
+.company-top blockquote{color:#B9C6D6;font-size:18px;border-left:3px solid var(--cyan);padding-left:22px;max-width:48ch}
+.services{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink-line);border-left:1px solid var(--ink-line)}
+.service{padding:36px 32px 40px;border-right:1px solid var(--ink-line);border-bottom:1px solid var(--ink-line);transition:background .2s}
+.service:hover{background:var(--ink-2)}
+.service i{font-size:22px;color:var(--cyan);margin-bottom:22px;display:block}
+.service h3{font-size:21px;font-weight:700;margin-bottom:10px;letter-spacing:-.01em}
+.service p{color:#A9B7C9;font-size:16px}
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:80px}
+.step{position:relative;padding-top:26px;border-top:2px solid var(--ink-line)}
+.step.on{border-color:var(--cyan)}
+.step em{font-style:normal;color:var(--cyan-l);font-weight:700;font-size:15px}
+.step h4{font-size:19px;margin:8px 0 6px}
+.step p{color:#A9B7C9;font-size:15px}
+@media (max-width:900px){
+  .company-top{grid-template-columns:1fr;gap:32px}
+  .services{grid-template-columns:1fr}
+  .process{grid-template-columns:1fr 1fr;gap:36px 24px}
+}
+@media (min-width:901px) and (max-width:1100px){.services{grid-template-columns:1fr 1fr}}
+
+/* Projects */
+.projects-bar{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.projects-bar .head{margin-bottom:0}
+.filters{display:flex;gap:6px;background:var(--paper);border:1px solid var(--line);padding:5px;border-radius:var(--r-m)}
+.filters button{border:0;background:none;padding:9px 16px;border-radius:7px;font-weight:600;font-size:15px;color:var(--muted)}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s}
+.card:hover{border-color:#B8C3D2}
+.card[hidden]{display:none}
+.thumb{position:relative;aspect-ratio:16/10;background:#E8ECF2;border:0;padding:0;width:100%;overflow:hidden;display:block}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb .count{position:absolute;right:12px;bottom:12px;background:rgba(14,26,43,.85);color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
+.card-body{padding:24px;display:flex;flex-direction:column;flex:1}
+.card-cat{font-size:14px;color:var(--blue);font-weight:600}
+.card h3{font-size:20px;letter-spacing:-.01em;margin:6px 0 8px;line-height:1.25}
+.card p{color:var(--muted);font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 22px}
+.tags span{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:#3A4657}
+.card-link{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);font-size:15px;padding-top:16px;border-top:1px solid var(--line)}
+.card-link:hover{color:var(--blue)}
+.feature{--app:#FF6A1A;--app-l:#FFA060;grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;background:var(--ink);color:#fff;border-radius:var(--r-l);overflow:hidden}
+.feature[hidden]{display:none}
+.feature-body{padding:48px}
+.feature-head{display:flex;align-items:center;gap:16px}
+.feature-head img{width:64px;height:64px;border-radius:15px;box-shadow:0 8px 24px rgba(255,106,26,.25)}
+.feature-cat{color:var(--app-l);font-weight:600;font-size:15px}
+.feature h3{font-size:clamp(30px,3.4vw,42px);letter-spacing:-.03em;line-height:1.05}
+.feature-slogan{font-size:20px;font-weight:600;margin:26px 0 10px;color:#fff}
+.feature-body > p{color:#B4BECC;max-width:50ch}
+.feature-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin:26px 0 30px}
+.feature-list li{display:flex;gap:10px;font-size:15.5px;color:#DCE3EC}
+.feature-list i{color:var(--app);margin-top:4px;width:16px;text-align:center}
+.feature-stats{display:flex;gap:40px;padding:20px 0 30px;border-top:1px solid var(--ink-line)}
+.feature-stats b{display:block;font-size:28px;color:var(--app-l);line-height:1.2}
+.feature-stats span{font-size:14px;color:#9AA6B6}
+.btn-app{background:var(--app);color:#fff}
+.btn-app:hover{background:#E85A0C}
+.feature-shot{background:#fff;display:flex;align-items:center;justify-content:center;padding:28px 12px;border:0;width:100%;cursor:zoom-in}
+.feature-shot img{width:100%;max-width:600px;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 6%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 6%);mask-composite:intersect}
+@media (max-width:900px){.feature{grid-template-columns:1fr}.feature-body{padding:30px 24px}.feature-list{grid-template-columns:1fr}.feature-shot{padding:20px 8px 0;align-items:flex-end}.feature-shot img{max-width:420px}.feature-stats{gap:28px}}
+@media (max-width:1000px){.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.filters{width:100%;overflow-x:auto}}
+
+/* Contact */
+.contact{background:var(--paper)}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px}
+.contact-list{list-style:none;margin-top:8px}
+.contact-list li{display:flex;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.contact-list i{width:42px;height:42px;border-radius:var(--r-s);background:var(--bg);display:grid;place-items:center;color:var(--blue);flex:0 0 42px}
+.contact-list small{display:block;color:var(--muted);font-size:14px}
+.contact-list a,.contact-list span{font-weight:600}
+.contact-list a:hover{color:var(--blue)}
+.socials{display:flex;gap:10px;margin-top:28px}
+.socials a{width:44px;height:44px;border:1px solid var(--line);border-radius:var(--r-s);display:grid;place-items:center;color:var(--ink);transition:background .2s,color .2s}
+.socials a:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+form{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-l);padding:36px}
+form h3{font-size:24px;letter-spacing:-.02em}
+form > p{color:var(--muted);margin:6px 0 26px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.field{margin-bottom:18px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-s);background:#fff;color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:0;border-color:var(--blue)}
+textarea{min-height:130px;resize:vertical}
+.form-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.form-note{font-size:14px;color:var(--muted)}
+@media (max-width:900px){.contact-grid{grid-template-columns:1fr;gap:48px}.row{grid-template-columns:1fr}form{padding:26px}}
+
+/* Footer */
+footer{background:var(--ink);color:#9FB0C6;padding:44px 0;font-size:15px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.foot nav{display:flex;gap:24px}
+.foot-brand{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.foot-brand img{width:150px;height:auto}
+.foot a:hover{color:#fff}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;background:rgba(8,14,24,.92);z-index:100;display:none;align-items:center;justify-content:center;padding:60px 70px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:var(--r-m)}
+.lb button{position:absolute;background:rgba(255,255,255,.1);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:18px}
+.lb button:hover{background:rgba(255,255,255,.2)}
+.lb-close{top:20px;right:20px}
+.lb-prev{left:16px;top:50%;transform:translateY(-50%)}
+.lb-next{right:16px;top:50%;transform:translateY(-50%)}
+.lb-count{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#C4CFDD;font-size:14px}
+@media (max-width:640px){.lb{padding:70px 12px}.lb-prev,.lb-next{top:auto;bottom:14px;transform:none}}
+
+/* One load sequence in the hero */
+@media (prefers-reduced-motion:no-preference){
+  .hero-role,.hero h1,.hero-lead,.hero-cta,.hero-photo{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+  .hero h1{animation-delay:.08s}.hero-lead{animation-delay:.16s}.hero-cta{animation-delay:.24s}.hero-photo{animation-delay:.2s}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-<body class="bg-gray-50 text-gray-800">
-    <!-- Navigation -->
-    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-sm shadow-sm z-50">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <div class="text-xl font-bold text-primary">Abdullah KABLAN</div>
-                <div class="hidden md:flex space-x-8">
-                    <a href="#home" class="nav-link">Ana Sayfa</a>
-                    <a href="#about" class="nav-link">Hakkımda</a>
-                    <a href="#projects" class="nav-link">Projeler</a>
-                    <a href="#contact" class="nav-link">İletişim</a>
-                </div>
-                <div class="md:hidden">
-                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-primary">
-                        <i class="fas fa-bars text-xl"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
-            <div class="px-2 pt-2 pb-3 space-y-1">
-                <a href="#home" class="mobile-nav-link">Ana Sayfa</a>
-                <a href="#about" class="mobile-nav-link">Hakkımda</a>
-                <a href="#projects" class="mobile-nav-link">Projeler</a>
-                <a href="#contact" class="mobile-nav-link">İletişim</a>
-            </div>
-        </div>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="brand" aria-label="Ana sayfa">
+      <img class="brand-mark" src="images/kablantech-k.png" alt="" width="160" height="80">
+      <span class="brand-name">Abdullah Kablan<small>KABLANTECH kurucusu</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menüyü aç" aria-expanded="false" aria-controls="navLinks"><i class="fas fa-bars"></i></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#hakkimda">Hakkımda</a>
+      <a href="#kablantech">KABLANTECH</a>
+      <a href="#projeler">Projeler</a>
+      <a href="#iletisim">İletişim</a>
+      <a href="#iletisim" class="btn btn-primary">Teklif alın</a>
     </nav>
+  </div>
+</header>
 
-    <!-- Hero Section -->
-    <section id="home" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="mb-8">
-                <img src="images/ABDULLAH KAPLAN(kare).JPG" 
-                     alt="Abdullah Kablan" 
-                     class="w-48 h-48 rounded-full mx-auto mb-8 object-cover shadow-2xl border-4 border-white">
-            </div>
-            <h1 class="text-5xl md:text-7xl font-bold text-dark mb-4">
-                Abdullah Kablan
-            </h1>
-            <p class="text-xl md:text-2xl text-gray-600 mb-8">
-                Yazılım Mühendisi
-            </p>
-            <div class="flex justify-center space-x-4 mb-8">
-                <div class="bg-white px-6 py-3 rounded-full shadow-lg">
-                    <i class="fas fa-code text-primary mr-2"></i>
-                    <span class="font-semibold">Web Geliştirme</span>
-                </div>
-                <div class="bg-white px-6 py-3 rounded-full shadow-lg">
-                    <i class="fas fa-mobile-alt text-primary mr-2"></i>
-                    <span class="font-semibold">Mobil Uygulama</span>
-                </div>
-                <div class="bg-white px-6 py-3 rounded-full shadow-lg">
-                    <i class="fas fa-palette text-primary mr-2"></i>
-                    <span class="font-semibold">UI/UX Tasarım</span>
-                </div>
-            </div>
-            <a href="#contact" class="bg-primary hover:bg-secondary text-white px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg">
-                İletişime Geç
-            </a>
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-id">
+            <img src="images/ABDULLAH%20KAPLAN(kare).JPG" alt="Abdullah Kablan" width="64" height="64">
+            <div><strong>Abdullah Kablan</strong><span>Kurucu, KABLANTECH</span></div>
+          </div>
+          <p class="hero-role">Kurucu, KABLANTECH</p>
+          <h1>İşletmenizin yazılımını uçtan uca kuruyoruz.</h1>
+          <p class="hero-lead">Ben Abdullah Kablan. KABLANTECH çatısı altında restoranlardan perakendeye, işletmelere özel web siteleri, mobil uygulamalar, QR menü sistemleri ve yapay zekâ entegrasyonları geliştiriyorum.</p>
+          <div class="hero-cta">
+            <a href="#iletisim" class="btn btn-primary">Projenizi konuşalım</a>
+            <a href="#projeler" class="btn btn-ghost">Projeleri inceleyin</a>
+          </div>
         </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="py-20 bg-white">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-dark mb-4">Hakkımda</h2>
-                <div class="w-24 h-1 bg-primary mx-auto"></div>
-            </div>
-            
-            <div class="grid md:grid-cols-2 gap-12 items-center">
-                <div>
-                    <h3 class="text-2xl font-bold text-dark mb-6">Merhaba! Ben Abdullah</h3>
-                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
-                        Ben Abdullah KABLAN. Mehmet Akif Ersoy Üniversitesi Yazılım Mühendisliği bölümü mezunuyum.
-                    </p>
-                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
-                        Modern web ve mobil teknolojilere ilgi duyan bir yazılım geliştiriciyim. Next.js, Flutter, Node.js ve MongoDB gibi teknolojilerle kullanıcı odaklı, performanslı ve ölçeklenebilir uygulamalar geliştiriyorum. Yapay zekâ API entegrasyonları, veritabanı yönetimi ve modern yazılım geliştirme süreçleri üzerine çalışmalar yürütüyorum.
-                    </p>
-                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">
-                        Kullanıcı deneyimini ön planda tutarak estetik ve işlevsel çözümler üretmeye önem veriyorum. Sürekli öğrenmeyi benimseyen yapım sayesinde yeni teknolojileri yakından takip ediyor, projelerimde güncel yaklaşımları uyguluyorum. Takım çalışmasına uyumlu, araştırmacı ve çözüm odaklı bir yazılım geliştirici olarak her projede en iyi sonucu ortaya koymayı hedefliyorum.
-                    </p>
-                    
-                    
-                </div>
-                
-                <div>
-                    <h4 class="text-xl font-bold text-dark mb-6">Yeteneklerim</h4>
-                    <div class="space-y-4">
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="font-semibold">HTML/CSS</span>
-                                <span class="text-primary">95%</span>
-                            </div>
-                            <div class="w-full bg-gray-200 rounded-full h-2">
-                                <div class="bg-primary h-2 rounded-full" style="width: 95%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="font-semibold">JavaScript</span>
-                                <span class="text-primary">50%</span>
-                            </div>
-                            <div class="w-full bg-gray-200 rounded-full h-2">
-                                <div class="bg-primary h-2 rounded-full" style="width: 50%"></div>
-                            </div>
-                        </div>
-
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="font-semibold">Next.js</span>
-                                <span class="text-primary">50%</span>
-                            </div>
-                            <div class="w-full bg-gray-200 rounded-full h-2">
-                                <div class="bg-primary h-2 rounded-full" style="width: 50%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="font-semibold">Java</span>
-                                <span class="text-primary">75%</span>
-                            </div>
-                            <div class="w-full bg-gray-200 rounded-full h-2">
-                                <div class="bg-primary h-2 rounded-full" style="width: 75%"></div>
-                                
-                                
-                            </div>
-                            <br>
-                            <div>
-                                <div class="flex justify-between mb-2">
-                                    <span class="font-semibold">Flutter</span>
-                                    <span class="text-primary">80%</span>
-                                </div>
-                            <div class="w-full bg-gray-200 rounded-full h-2">
-                                    <div class="bg-primary h-2 rounded-full" style="width: 80%"></div>
-                                </div>
-                        </div>
-                        <br>
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="font-semibold">İngilizce</span>
-                                <span class="text-primary">60%</span>
-                            </div>
-                            <div class="w-full bg-gray-200 rounded-full h-2">
-                                <div class="bg-primary h-2 rounded-full" style="width: 60%"></div>
-                            </div>
-                        </div>
-                        <br>
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="font-semibold">Arapça</span>
-                                <span class="text-primary">95%</span>
-                            </div>
-                            <div class="w-full bg-gray-200 rounded-full h-2">
-                                <div class="bg-primary h-2 rounded-full" style="width: 95%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="py-20 bg-gray-50">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-dark mb-4">Projelerim</h2>
-                <div class="w-24 h-1 bg-primary mx-auto"></div>
-            </div>
-            
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Project 1 -->
-                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
-                    <div class="relative">
-                        <img src="images/aii.png" 
-                             alt="ai-destekli-sosyal-medya-danismani" 
-                             class="w-full h-48 object-cover object-center filter contrast-110 brightness-105 saturate-110 cursor-pointer project-image ai-carousel-image"
-                             data-src="images/aii.png">
-                        <!-- Carousel Arrows -->
-                        <button class="   rounded-full p-2 shadow hover:bg-primary hover:text-white transition-colors ai-carousel-prev" type="button">
-                            
-                        </button>
-                        <button class="   rounded-full p-2 shadow hover:bg-primary hover:text-white transition-colors ai-carousel-next" type="button">
-                            
-                        </button>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-dark mb-2">AI Destekli Sosyal Medya Danışmanı</h3>
-                        <p class="text-gray-600 mb-4">Yapay Zeka destekli sosyal medya danışmanlığı yapan bir web sitesi aynı zamanda güncel sosyal medya trendlerini takip eden bir site. Tailwind CSS, Next.js ve MongoDB kullanılarak geliştirildi.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">TailwindCSS</span>
-                            <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Next.js</span>
-                            <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">MongoDB</span>
-                        </div>
-                        <div class="flex space-x-4">
-                            <a href="https://github.com/apokbln/my-ai-social-media" class="text-primary hover:text-secondary font-semibold">GitHub Link</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 2 -->
-                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
-                    <img src="images/unnamed-Photoroom (1).png" 
-                         alt="Mobil Uygulama" 
-                         class="w-full h-48 object-cover cursor-pointer project-image"
-                         data-src="images/unnamed-Photoroom (1).png">
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-dark mb-2">Android Omega Restoran</h3>
-                        <p class="text-gray-600 mb-4">Nebil Yazılım şirketi bünyesinde restoranlar için geliştirdiğimiz, sipariş alma ve yönetmeyi kolaylaştıran mobil uygulama.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Flutter</span>
-                            <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">Backend-API</span>
-                        
-                        </div>
-                        <div class="flex space-x-4">
-                            
-                            <a href="https://play.google.com/store/apps/details?id=com.omega.restoran" target="_blank" class="text-primary hover:text-secondary font-semibold">Google Play Store Link</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
-                    <img src="images/nebil_sepet_icon.png" 
-                         alt="Mobil Uygulama" 
-                         class="w-full h-48 object-cover cursor-pointer project-image"
-                         data-src="images/nebil_sepet_icon.png">
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-dark mb-2">Android Askı Uygulaması</h3>
-                        <p class="text-gray-600 mb-4">Nebil Yazılım şirketi bünyesinde Android için geliştirdiğimiz, marketlerin sipariş ve stok durumunu listeleyen uygulama.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Flutter</span>
-                            <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">Backend-API</span>
-                        
-                        </div>
-                        <div class="flex space-x-4">
-                            
-                            <a href="https://play.google.com/store/apps/details?id=com.omega.aski" target="_blank" class="text-primary hover:text-secondary font-semibold">Google Play Store Link</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 7 - ESP-32 -->
-                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
-                    <div class="relative">
-                        <img src="images/c.png" 
-                             alt="esp32-projesi-1" 
-                             class="w-full h-48 object-cover cursor-pointer project-image esp-carousel-image"
-                             data-src="images/c.png">          
-                        <!-- Carousel Arrows -->
-                        <button class=" hover:bg-primary hover:text-white transition-colors esp-carousel-prev" type="button">
-                            
-                        </button>
-                        <button class="hover:bg-primary hover:text-white transition-colors esp-carousel-next" type="button">
-                            
-                        </button>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-dark mb-2">QR Menü Sistemi</h3>
-                        <p class="text-gray-600 mb-4">Chef Ali Baba Restoran'a özel QR menü sistemi ve yönetim paneli geliştirme projesi.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Express.js</span>
-                            <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">SQL Lite Database</span>
-                            <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">HTML/CSS</span>
-                            <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">JavaScript</span>
-                        </div>
-                        <div class="flex space-x-4">
-                            <a href="https://chefalibaba.com" target="_blank" class="text-primary hover:text-secondary font-semibold">Website Link</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
-                    <img src="images/rr.png"
-                        
-                         class="w-full h-48 object-cover cursor-pointer project-image"
-                         data-src="images/rr.png">
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-dark mb-2">QR Menü Sistemi</h3>
-                        <p class="text-gray-600 mb-4">Suudi Arabistan'da bulunan Rayyan Restoran'a özel 3 dili destekleyen QR menü sistemi geliştirme projesi.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">HTML/CSS</span>
-                            <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">JavaScript</span>
-                        
-                        </div>
-                        <div class="flex space-x-4">
-                            
-                            <a href="https://abdullahkablan.com/qr-menu" target="_blank" class="text-primary hover:text-secondary font-semibold">Website Link</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
-                    <img src="images/er.png"
-                        
-                         class="w-full h-48 object-cover cursor-pointer project-image"
-                         data-src="images/er.png">
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-dark mb-2">QR Menü Sistemi</h3>
-                        <p class="text-gray-600 mb-4">Mersin'de bulunan Erhan Restoran'a özel 2 dili destekleyen QR menü sistemi geliştirme projesi.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">HTML/CSS</span>
-                            <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">JavaScript</span>
-                            <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Netlify</span>
-                        </div>
-                        <div class="flex space-x-4">
-                            
-                            <a href="https://qr-menu-erhanrestoran.netlify.app/" target="_blank" class="text-primary hover:text-secondary font-semibold">Website Link</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 4 -->
-                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
-                    <div class="relative">
-                        <img src="images/kb1.png" 
-                             alt="blog-projesi-1" 
-                             class="w-full h-48 object-cover cursor-pointer project-image blog-carousel-image"
-                             data-src="images/kb1.png">
-                        <img src="images/kb2.png" 
-                             alt="blog-projesi-2" 
-                             class="w-full h-48 object-cover cursor-pointer project-image blog-carousel-image hidden"
-                             data-src="images/kb2.png">
-                        <img src="images/kb4.png" 
-                             alt="blog-projesi-3" 
-                             class="w-full h-48 object-cover cursor-pointer project-image blog-carousel-image hidden"
-                             data-src="images/kb4.png">
-                        <img src="images/kb3.png" 
-                             alt="blog-projesi-3" 
-                             class="w-full h-48 object-cover cursor-pointer project-image blog-carousel-image hidden"
-                             data-src="images/kb3.png">
-                        <!-- Carousel Arrows -->
-                        <button class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 rounded-full p-2 shadow hover:bg-primary hover:text-white transition-colors blog-carousel-prev" type="button">
-                            <i class="fas fa-chevron-left"></i>
-                        </button>
-                        <button class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 rounded-full p-2 shadow hover:bg-primary hover:text-white transition-colors blog-carousel-next" type="button">
-                            <i class="fas fa-chevron-right"></i>
-                        </button>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-dark mb-2">Kişisel Blog</h3>
-                        <p class="text-gray-600 mb-4">Next.js ve Tailwind CSS ile geliştirilmiş modern blog sitesi.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="px-3 py-1 bg-black text-white rounded-full text-sm">Next.js</span>
-                            <span class="px-3 py-1 bg-cyan-100 text-cyan-800 rounded-full text-sm">Tailwind</span>
-                        </div>
-                        <div class="flex space-x-4">
-                            <a href="https://github.com/apokbln/K-S-SEL-BLOG-S-TES-.git" target="_blank" class="text-primary hover:text-secondary font-semibold">GitHub Link</a>
-                        </div>
-                    </div>
-                </div>
-
-                
-            </div>
-        </div>
-    </section>
-
-    <!-- Image Modal -->
-    <div id="imageModal" class="fixed inset-0 bg-black bg-opacity-90 z-50 hidden flex items-center justify-center p-4">
-        <div class="relative max-w-4xl max-h-full">
-            <img id="modalImage" src="" alt="Modal Image" class="max-w-full max-h-full object-contain rounded-lg">
-            <button id="closeModal" class="absolute top-4 right-4 text-white text-4xl font-bold hover:text-gray-300 transition-colors">
-                &times;
-            </button>
-            <div class="absolute bottom-4 left-4 text-white text-sm opacity-75">
-                ESC tuşu ile kapatabilirsiniz
-            </div>
-        </div>
+        <figure class="hero-photo">
+          <img src="images/ABDULLAH%20KAPLAN(kare).JPG" alt="Abdullah Kablan" width="480" height="600">
+          <figcaption><strong>Abdullah Kablan</strong><span>Yazılım Mühendisi, Hatay</span></figcaption>
+        </figure>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>8</b><span>Yayında olan proje</span></div>
+        <div class="fact"><b>2</b><span>Google Play uygulaması</span></div>
+        <div class="fact"><b>2</b><span>Ülkede müşteri</span></div>
+        <div class="fact"><b>3</b><span>Dilde hizmet</span></div>
+      </div>
     </div>
+  </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-20 bg-white">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-dark mb-4">İletişim</h2>
-                <div class="w-24 h-1 bg-primary mx-auto"></div>
-            </div>
-            
-            <div class="max-w-2xl mx-auto text-center">
-                <h3 class="text-2xl font-bold text-dark mb-6">Benimle İletişime Geçin</h3>
-                <p class="text-lg text-gray-600 mb-12">
-                    Yeni projeler, işbirliği fırsatları veya sadece merhaba demek için 
-                    benimle iletişime geçebilirsiniz.
-                </p>
-                
-                <div class="grid md:grid-cols-3 gap-8 mb-12">
-                    <div class="text-center">
-                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-envelope text-white text-xl"></i>
-                        </div>
-                        <h4 class="font-semibold text-dark mb-2">Email</h4>
-                        <a href="mailto:kablanabdullah1@gmail.com" class="text-gray-600 hover:text-primary transition-colors">
-                            kablanabdullah1@gmail.com
-                        </a>
-                    </div>
-                    
-                    <div class="text-center">
-                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-phone text-white text-xl"></i>
-                        </div>
-                        <h4 class="font-semibold text-dark mb-2">Telefon</h4>
-                        <a href="tel:+905358577789" class="text-gray-600 hover:text-primary transition-colors">
-                            +90 535 857 77 89
-                        </a>
-                    </div>
-                    
-                    <div class="text-center">
-                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-map-marker-alt text-white text-xl"></i>
-                        </div>
-                        <h4 class="font-semibold text-dark mb-2">Konum</h4>
-                        <p class="text-gray-600">Hatay, Türkiye</p>
-                    </div>
-                </div>
-                
-                <div>
-                    <h4 class="font-semibold text-dark mb-6">Sosyal Medya</h4>
-                    <div class="flex justify-center space-x-6">
-                        <a href="https://www.linkedin.com/in/abdullah-kablan-47684a280/" target="_blank" 
-                           class="w-14 h-14 bg-primary rounded-full flex items-center justify-center text-white hover:bg-secondary transition-all duration-300 transform hover:scale-110">
-                            <i class="fab fa-linkedin-in text-xl"></i>
-                        </a>
-                        <a href="https://github.com/apokbln" target="_blank" 
-                           class="w-14 h-14 bg-primary rounded-full flex items-center justify-center text-white hover:bg-secondary transition-all duration-300 transform hover:scale-110">
-                            <i class="fab fa-github text-xl"></i>
-                        </a>
-                        <a href="https://x.com/apokbln" target="_blank" 
-                           class="w-14 h-14 bg-primary rounded-full flex items-center justify-center text-white hover:bg-secondary transition-all duration-300 transform hover:scale-110">
-                            <i class="fab fa-twitter text-xl"></i>
-                        </a>
-                        <a href="https://www.instagram.com/apokbln/" target="_blank" 
-                           class="w-14 h-14 bg-primary rounded-full flex items-center justify-center text-white hover:bg-secondary transition-all duration-300 transform hover:scale-110">
-                            <i class="fab fa-instagram text-xl"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
+  <section class="clients" aria-labelledby="clientsTitle">
+    <div class="wrap clients-head">
+      <h2 id="clientsTitle">Referanslarımız</h2>
+    </div>
+    <div class="marquee" id="marquee">
+      <div class="marquee-track">
+        <div class="logo-group">
+          <a class="logo-tile" href="https://chefalibaba.com" target="_blank" rel="noopener" aria-label="Chef Ali Baba Restoran sitesini aç">
+            <img src="images/logo-chef-ali-baba.png" alt="Chef Ali Baba Restaurant logosu" width="359" height="360" loading="lazy">
+            <small>Chef Ali Baba <i class="fas fa-arrow-up-right-from-square"></i></small>
+          </a>
+          <a class="logo-tile" href="https://qr-menu-erhanrestoran.netlify.app/" target="_blank" rel="noopener" aria-label="Erhan Restoran QR menüsünü aç">
+            <img class="wide" src="images/logo-erhan.png" alt="Erhan Restoran logosu" width="440" height="220" loading="lazy">
+            <small>Erhan Restoran, Mersin <i class="fas fa-arrow-up-right-from-square"></i></small>
+          </a>
+          <a class="logo-tile" href="https://abdullahkablan.com/qr-menu" target="_blank" rel="noopener" aria-label="Rayyan Restoran QR menüsünü aç">
+            <img src="images/logo-rayyan.png" alt="Rayyan pizza ve börek logosu" width="440" height="278" loading="lazy">
+            <small>Rayyan, Suudi Arabistan <i class="fas fa-arrow-up-right-from-square"></i></small>
+          </a>
+          <a class="logo-tile" href="https://nebil.com.tr/" target="_blank" rel="noopener" aria-label="Nebil Yazılım sitesini aç">
+            <img class="wide nebil" src="images/logo-nebil.png" alt="Nebil Yazılım logosu" width="440" height="280" loading="lazy">
+            <small>Nebil Yazılım <i class="fas fa-arrow-up-right-from-square"></i></small>
+          </a>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Footer -->
-    <footer class="bg-dark text-white py-8">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <p>&copy; 2026 Abdullah Kablan. Tüm hakları saklıdır.</p>
+  <section class="block about" id="hakkimda">
+    <div class="wrap">
+      <div class="head">
+        <h2>Mühendislik disiplini, girişimci bakış açısı</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>Mehmet Akif Ersoy Üniversitesi Yazılım Mühendisliği mezunuyum ve işletmelerin günlük işini kolaylaştıran yazılımlar üretmek için KABLANTECH'i kurdum.</p>
+          <p>Next.js, Flutter, Node.js ve MongoDB ile kullanıcı odaklı, performanslı ve ölçeklenebilir uygulamalar geliştiriyorum. Yapay zekâ API entegrasyonları, veritabanı tasarımı ve yönetim panelleri, üzerinde en çok çalıştığım alanlar.</p>
+          <p>Her projede önce işletmenin ihtiyacını anlıyor, sonra sade ve sürdürülebilir bir çözüm kuruyorum. Teslimattan sonra da destek vermeye devam ediyorum.</p>
+          <dl class="about-meta">
+            <div><dt>Eğitim</dt><dd>Yazılım Mühendisliği, MAKÜ</dd></div>
+            <div><dt>Konum</dt><dd>Hatay, Türkiye</dd></div>
+            <div><dt>Diller</dt><dd>Türkçe, Arapça, İngilizce</dd></div>
+            <div><dt>Çalışma modeli</dt><dd>Uzaktan ve yerinde</dd></div>
+          </dl>
         </div>
-    </footer>
+        <div class="stack" aria-label="Teknolojiler">
+          <div class="stack-row"><h3>Web</h3><div class="chips"><span class="chip">Next.js</span><span class="chip">JavaScript</span><span class="chip">HTML / CSS</span><span class="chip">Tailwind CSS</span></div></div>
+          <div class="stack-row"><h3>Mobil</h3><div class="chips"><span class="chip">Flutter</span><span class="chip">Android</span><span class="chip">REST API</span></div></div>
+          <div class="stack-row"><h3>Backend</h3><div class="chips"><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">Java</span></div></div>
+          <div class="stack-row"><h3>Veritabanı</h3><div class="chips"><span class="chip">MongoDB</span><span class="chip">SQLite</span><span class="chip">SQL</span></div></div>
+          <div class="stack-row"><h3>Yapay zekâ</h3><div class="chips"><span class="chip">LLM API entegrasyonu</span><span class="chip">İçerik otomasyonu</span></div></div>
+          <div class="stack-row"><h3>Yayın</h3><div class="chips"><span class="chip">Netlify</span><span class="chip">GitHub</span><span class="chip">Google Play</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <script>
-        // Mobile menu toggle
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
+  <section class="block company" id="kablantech">
+    <div class="wrap">
+      <div class="company-top">
+        <div class="head">
+          <img class="company-logo" src="images/kablantech-logo.png" alt="KABLANTECH, Software &amp; Digital Solutions" width="1000" height="322" loading="lazy">
+          <p>Küçük ve orta ölçekli işletmeler için yazılım ve dijital çözümler stüdyosu.</p>
+        </div>
+        <blockquote>Amacımız işletmelere kurumsal ölçekte yazılım kalitesini, onların bütçesine ve hızına uygun şekilde sunmak.</blockquote>
+      </div>
 
-        // Image Modal functionality
-        const imageModal = document.getElementById('imageModal');
-        const modalImage = document.getElementById('modalImage');
-        const closeModal = document.getElementById('closeModal');
-        const projectImages = document.querySelectorAll('.project-image');
+      <div class="services">
+        <article class="service"><i class="fas fa-globe"></i><h3>Web uygulamaları</h3><p>Kurumsal siteler, e-ticaret ve işletmeye özel web uygulamaları.</p></article>
+        <article class="service"><i class="fas fa-mobile-screen"></i><h3>Mobil uygulamalar</h3><p>Flutter ile Android ve iOS için tek kod tabanından uygulamalar.</p></article>
+        <article class="service"><i class="fas fa-qrcode"></i><h3>QR menü ve restoran çözümleri</h3><p>Çok dilli dijital menüler, sipariş ve stok takibi.</p></article>
+        <article class="service"><i class="fas fa-wand-magic-sparkles"></i><h3>Yapay zekâ entegrasyonu</h3><p>Mevcut ürünlerinize yapay zekâ destekli özellikler ekleme.</p></article>
+        <article class="service"><i class="fas fa-table-columns"></i><h3>Yönetim panelleri</h3><p>İçeriği, siparişi ve veriyi tek yerden yöneten paneller.</p></article>
+        <article class="service"><i class="fas fa-life-ring"></i><h3>Bakım ve destek</h3><p>Yayın sonrası güncelleme, barındırma ve teknik destek.</p></article>
+      </div>
 
-        // --- AI Carousel ---
-        const aiImages = document.querySelectorAll('.ai-carousel-image');
-        const aiPrev = document.querySelector('.ai-carousel-prev');
-        const aiNext = document.querySelector('.ai-carousel-next');
-        let aiCurrent = 0;
+      <div class="process">
+        <div class="step on"><em>1</em><h4>Keşif</h4><p>İhtiyacı, hedefleri ve bütçeyi birlikte netleştiriyoruz.</p></div>
+        <div class="step"><em>2</em><h4>Tasarım</h4><p>Ekranları ve akışı onayınıza sunuyoruz.</p></div>
+        <div class="step"><em>3</em><h4>Geliştirme</h4><p>Düzenli ara teslimlerle ürünü inşa ediyoruz.</p></div>
+        <div class="step"><em>4</em><h4>Yayın ve destek</h4><p>Canlıya alıyor, sonrasında da yanınızda oluyoruz.</p></div>
+      </div>
+    </div>
+  </section>
 
-        function showAiImage(idx) {
-            aiImages.forEach((img, i) => {
-                img.classList.toggle('hidden', i !== idx);
-            });
-            aiCurrent = idx;
-        }
-        aiPrev.addEventListener('click', (e) => {
-            e.stopPropagation();
-            showAiImage((aiCurrent - 1 + aiImages.length) % aiImages.length);
-        });
-        aiNext.addEventListener('click', (e) => {
-            e.stopPropagation();
-            showAiImage((aiCurrent + 1) % aiImages.length);
-        });
-        // Başlangıçta ilk fotoğrafı göster
-        showAiImage(0);
+  <section class="block" id="projeler">
+    <div class="wrap">
+      <div class="projects-bar">
+        <div class="head">
+          <h2>Seçili projeler</h2>
+          <p>Yayında olan, gerçek kullanıcılara hizmet veren işlerden bir seçki.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Projeleri filtrele">
+          <button aria-pressed="true" data-filter="all">Tümü</button>
+          <button aria-pressed="false" data-filter="web">Web</button>
+          <button aria-pressed="false" data-filter="mobil">Mobil</button>
+          <button aria-pressed="false" data-filter="qr">QR menü</button>
+        </div>
+      </div>
 
-        // --- Blog Carousel ---
-        const blogImages = document.querySelectorAll('.blog-carousel-image');
-        const blogPrev = document.querySelector('.blog-carousel-prev');
-        const blogNext = document.querySelector('.blog-carousel-next');
-        let blogCurrent = 0;
-        function showBlogImage(idx) {
-            blogImages.forEach((img, i) => {
-                img.classList.toggle('hidden', i !== idx);
-            });
-            blogCurrent = idx;
-        }
-        blogPrev.addEventListener('click', (e) => {
-            e.stopPropagation();
-            showBlogImage((blogCurrent - 1 + blogImages.length) % blogImages.length);
-        });
-        blogNext.addEventListener('click', (e) => {
-            e.stopPropagation();
-            showBlogImage((blogCurrent + 1) % blogImages.length);
-        });
-        showBlogImage(0);
+      <div class="grid" id="projectGrid">
+        <article class="feature" data-cat="mobil">
+          <div class="feature-body">
+            <div class="feature-head">
+              <img src="images/hatay-esnafim-logo.png" alt="Hatay Esnafım uygulama ikonu" width="64" height="64" loading="lazy">
+              <div>
+                <span class="feature-cat">KABLANTECH ürünü, iOS ve Android</span>
+                <h3>Hatay Esnafım</h3>
+              </div>
+            </div>
+            <p class="feature-slogan">Mahallendeki esnafın fırsatları cebinde.</p>
+            <p>Hatay'daki yerel esnafın kampanyalarını tek bir mobil uygulamada toplayan ücretsiz platform. Kullanıcılar çevrelerindeki fırsatları keşfediyor, esnaf ise kampanyasını birkaç dakikada yayınlıyor.</p>
+            <ul class="feature-list">
+              <li><i class="fas fa-map-location-dot"></i>Harita üzerinde yakındaki fırsatlar</li>
+              <li><i class="fas fa-bolt"></i>Süre ve adet sınırlı anlık fırsatlar</li>
+              <li><i class="fas fa-bell"></i>Esnaf takibi ve fırsat alarmı</li>
+              <li><i class="fab fa-whatsapp"></i>Tek dokunuşla arama, WhatsApp ve yol tarifi</li>
+            </ul>
+            <div class="feature-stats">
+              <div><b>15</b><span>İlçe</span></div>
+              <div><b>10</b><span>Kategori</span></div>
+              <div><b>2</b><span>Platform</span></div>
+            </div>
+            <a href="https://www.hatayesnafim.com" target="_blank" rel="noopener" class="btn btn-app"><i class="fas fa-arrow-up-right-from-square"></i> hatayesnafim.com</a>
+          </div>
+          <button class="feature-shot" data-gallery="images/hatay-esnafim-arayuz.png" aria-label="Hatay Esnafım arayüzünü büyüt">
+            <img src="images/hatay-esnafim-arayuz.png" alt="Hatay Esnafım uygulamasının keşfet ekranı: anlık fırsatlar ve mahalledeki kampanyalar" width="652" height="748" loading="lazy">
+          </button>
+        </article>
+        <article class="card" data-cat="web">
+          <button class="thumb" data-gallery="images/aii.png" aria-label="AI Destekli Sosyal Medya Danışmanı görselini büyüt"><img src="images/aii.png" alt="AI Destekli Sosyal Medya Danışmanı ekranı" loading="lazy"></button>
+          <div class="card-body">
+            <span class="card-cat">Web uygulaması</span>
+            <h3>AI destekli sosyal medya danışmanı</h3>
+            <p>Yapay zekâ ile içerik önerisi sunan ve güncel sosyal medya trendlerini takip eden platform.</p>
+            <div class="tags"><span>Next.js</span><span>Tailwind CSS</span><span>MongoDB</span></div>
+            <a class="card-link" href="https://github.com/apokbln/my-ai-social-media" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub'da görüntüle</a>
+          </div>
+        </article>
 
-        // --- ESP Carousel ---
-        const espImages = document.querySelectorAll('.esp-carousel-image');
-        const espPrev = document.querySelector('.esp-carousel-prev');
-        const espNext = document.querySelector('.esp-carousel-next');
-        let espCurrent = 0;
-        function showEspImage(idx) {
-            espImages.forEach((img, i) => {
-                img.classList.toggle('hidden', i !== idx);
-            });
-            espCurrent = idx;
-        }
-        espPrev.addEventListener('click', (e) => {
-            e.stopPropagation();
-            showEspImage((espCurrent - 1 + espImages.length) % espImages.length);
-        });
-        espNext.addEventListener('click', (e) => {
-            e.stopPropagation();
-            showEspImage((espCurrent + 1) % espImages.length);
-        });
-        showEspImage(0);
+        <article class="card" data-cat="mobil">
+          <button class="thumb" data-gallery="images/unnamed-Photoroom%20(1).png" aria-label="Omega Restoran görselini büyüt"><img src="images/unnamed-Photoroom%20(1).png" alt="Omega Restoran uygulaması" loading="lazy"></button>
+          <div class="card-body">
+            <span class="card-cat">Mobil uygulama, Nebil Yazılım</span>
+            <h3>Omega Restoran</h3>
+            <p>Restoranların sipariş almasını ve siparişleri yönetmesini kolaylaştıran Android uygulaması.</p>
+            <div class="tags"><span>Flutter</span><span>REST API</span></div>
+            <a class="card-link" href="https://play.google.com/store/apps/details?id=com.omega.restoran" target="_blank" rel="noopener"><i class="fab fa-google-play"></i> Google Play'de aç</a>
+          </div>
+        </article>
 
-        // Open modal when clicking on project images
-        projectImages.forEach(img => {
-            img.addEventListener('click', () => {
-                if (img.classList.contains('ai-carousel-image')) {
-                    const activeAi = Array.from(aiImages).findIndex(i => !i.classList.contains('hidden'));
-                    modalImage.src = aiImages[activeAi].getAttribute('data-src');
-                } else if (img.classList.contains('blog-carousel-image')) {
-                    const activeBlog = Array.from(blogImages).findIndex(i => !i.classList.contains('hidden'));
-                    modalImage.src = blogImages[activeBlog].getAttribute('data-src');
-                } else if (img.classList.contains('esp-carousel-image')) {
-                    const activeEsp = Array.from(espImages).findIndex(i => !i.classList.contains('hidden'));
-                    modalImage.src = espImages[activeEsp].getAttribute('data-src');
-                } else {
-                    modalImage.src = img.getAttribute('data-src');
-                }
-                imageModal.classList.remove('hidden');
-                document.body.style.overflow = 'hidden';
-            });
-        });
+        <article class="card" data-cat="mobil">
+          <button class="thumb" data-gallery="images/nebil_sepet_icon.png" aria-label="Omega Askı görselini büyüt"><img src="images/nebil_sepet_icon.png" alt="Omega Askı uygulaması" loading="lazy"></button>
+          <div class="card-body">
+            <span class="card-cat">Mobil uygulama, Nebil Yazılım</span>
+            <h3>Omega Askı</h3>
+            <p>Marketlerin sipariş ve stok durumunu listeleyen Android uygulaması.</p>
+            <div class="tags"><span>Flutter</span><span>REST API</span></div>
+            <a class="card-link" href="https://play.google.com/store/apps/details?id=com.omega.aski" target="_blank" rel="noopener"><i class="fab fa-google-play"></i> Google Play'de aç</a>
+          </div>
+        </article>
 
-        // Modal açıkken ok tuşları ile geçiş (her zaman çalışsın)
-        document.addEventListener('keydown', (e) => {
-            if (!imageModal.classList.contains('hidden')) {
-                if (modalImage.src.includes('ai') && aiImages.length > 1) {
-                    if (e.key === 'ArrowLeft') {
-                        showAiImage((aiCurrent - 1 + aiImages.length) % aiImages.length);
-                        modalImage.src = aiImages[aiCurrent].getAttribute('data-src');
-                    }
-                    if (e.key === 'ArrowRight') {
-                        showAiImage((aiCurrent + 1) % aiImages.length);
-                        modalImage.src = aiImages[aiCurrent].getAttribute('data-src');
-                    }
-                }
-                if (modalImage.src.includes('blog') && blogImages.length > 1) {
-                    if (e.key === 'ArrowLeft') {
-                        showBlogImage((blogCurrent - 1 + blogImages.length) % blogImages.length);
-                        modalImage.src = blogImages[blogCurrent].getAttribute('data-src');
-                    }
-                    if (e.key === 'ArrowRight') {
-                        showBlogImage((blogCurrent + 1) % blogImages.length);
-                        modalImage.src = blogImages[blogCurrent].getAttribute('data-src');
-                    }
-                }
-                if (modalImage.src.includes('esp') && espImages.length > 1) {
-                    if (e.key === 'ArrowLeft') {
-                        showEspImage((espCurrent - 1 + espImages.length) % espImages.length);
-                        modalImage.src = espImages[espCurrent].getAttribute('data-src');
-                    }
-                    if (e.key === 'ArrowRight') {
-                        showEspImage((espCurrent + 1) % espImages.length);
-                        modalImage.src = espImages[espCurrent].getAttribute('data-src');
-                    }
-                }
-            }
-        });
+        <article class="card" data-cat="qr">
+          <button class="thumb" data-gallery="images/c.png" aria-label="Chef Ali Baba QR menü görselini büyüt"><img src="images/c.png" alt="Chef Ali Baba QR menü" loading="lazy"></button>
+          <div class="card-body">
+            <span class="card-cat">QR menü ve yönetim paneli</span>
+            <h3>Chef Ali Baba Restoran</h3>
+            <p>Restorana özel QR menü ve menüyü güncelleyen yönetim paneli.</p>
+            <div class="tags"><span>Express.js</span><span>SQLite</span><span>JavaScript</span></div>
+            <a class="card-link" href="https://chefalibaba.com" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i> Siteyi ziyaret et</a>
+          </div>
+        </article>
 
-        // Close modal functions
-        function closeImageModal() {
-            imageModal.classList.add('hidden');
-            document.body.style.overflow = 'auto'; // Restore scrolling
-        }
+        <article class="card" data-cat="qr">
+          <button class="thumb" data-gallery="images/rr.png" aria-label="Rayyan Restoran QR menü görselini büyüt"><img src="images/rr.png" alt="Rayyan Restoran QR menü" loading="lazy"></button>
+          <div class="card-body">
+            <span class="card-cat">QR menü, Suudi Arabistan</span>
+            <h3>Rayyan Restoran</h3>
+            <p>Suudi Arabistan'daki restoran için üç dili destekleyen QR menü sistemi.</p>
+            <div class="tags"><span>HTML / CSS</span><span>JavaScript</span><span>Çok dilli</span></div>
+            <a class="card-link" href="https://abdullahkablan.com/qr-menu" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i> Siteyi ziyaret et</a>
+          </div>
+        </article>
 
-        // Close modal when clicking close button
-        closeModal.addEventListener('click', closeImageModal);
+        <article class="card" data-cat="qr">
+          <button class="thumb" data-gallery="images/er.png" aria-label="Erhan Restoran QR menü görselini büyüt"><img src="images/er.png" alt="Erhan Restoran QR menü" loading="lazy"></button>
+          <div class="card-body">
+            <span class="card-cat">QR menü, Mersin</span>
+            <h3>Erhan Restoran</h3>
+            <p>Mersin'deki restoran için iki dili destekleyen QR menü sistemi.</p>
+            <div class="tags"><span>HTML / CSS</span><span>JavaScript</span><span>Netlify</span></div>
+            <a class="card-link" href="https://qr-menu-erhanrestoran.netlify.app/" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i> Siteyi ziyaret et</a>
+          </div>
+        </article>
 
-        // Close modal when clicking outside the image
-        imageModal.addEventListener('click', (e) => {
-            if (e.target === imageModal) {
-                closeImageModal();
-            }
-        });
+        <article class="card" data-cat="web">
+          <button class="thumb" data-gallery="images/kb1.png,images/kb2.png,images/kb4.png,images/kb3.png" aria-label="Kişisel blog görsellerini büyüt"><img src="images/kb1.png" alt="Kişisel blog ana sayfası" loading="lazy"><span class="count"><i class="far fa-images"></i> 4</span></button>
+          <div class="card-body">
+            <span class="card-cat">Web uygulaması</span>
+            <h3>Kişisel blog</h3>
+            <p>Next.js ve Tailwind CSS ile geliştirilmiş modern blog sitesi.</p>
+            <div class="tags"><span>Next.js</span><span>Tailwind CSS</span></div>
+            <a class="card-link" href="https://github.com/apokbln/K-S-SEL-BLOG-S-TES-.git" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub'da görüntüle</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-                // Close mobile menu if open
-                mobileMenu.classList.add('hidden');
-            });
-        });
+  <section class="block contact" id="iletisim">
+    <div class="wrap contact-grid">
+      <div>
+        <div class="head">
+          <h2>Bir sonraki projeniz için hazırız</h2>
+          <p>Fikrinizi kısaca anlatın; ihtiyacınıza uygun çözümü ve takvimi birlikte planlayalım.</p>
+        </div>
+        <ul class="contact-list">
+          <li><i class="fas fa-envelope"></i><div><small>E-posta</small><a href="mailto:kablanabdullah1@gmail.com">kablanabdullah1@gmail.com</a></div></li>
+          <li><i class="fas fa-phone"></i><div><small>Telefon</small><a href="tel:+905358577789">+90 535 857 77 89</a></div></li>
+          <li><i class="fab fa-whatsapp"></i><div><small>WhatsApp</small><a href="https://wa.me/905358577789" target="_blank" rel="noopener">Mesaj gönderin</a></div></li>
+          <li><i class="fas fa-location-dot"></i><div><small>Konum</small><span>Hatay, Türkiye</span></div></li>
+        </ul>
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/abdullah-kablan-47684a280/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://github.com/apokbln" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://x.com/apokbln" target="_blank" rel="noopener" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+          <a href="https://www.instagram.com/apokbln/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
 
-        // Active navigation link highlighting
-        const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
-        const sections = document.querySelectorAll('section[id]');
+      <form id="quoteForm" novalidate>
+        <h3>Teklif isteyin</h3>
+        <p>Form, e-posta uygulamanızda hazır bir mesaj açar.</p>
+        <div class="row">
+          <div class="field"><label for="fName">Ad soyad</label><input id="fName" name="name" required autocomplete="name"></div>
+          <div class="field"><label for="fCompany">İşletme</label><input id="fCompany" name="company" autocomplete="organization"></div>
+        </div>
+        <div class="field">
+          <label for="fType">Proje türü</label>
+          <select id="fType" name="type">
+            <option>Web sitesi / web uygulaması</option>
+            <option>Mobil uygulama</option>
+            <option>QR menü sistemi</option>
+            <option>Yapay zekâ entegrasyonu</option>
+            <option>Diğer</option>
+          </select>
+        </div>
+        <div class="field"><label for="fMsg">Projenizi kısaca anlatın</label><textarea id="fMsg" name="message" required></textarea></div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-dark">Teklif isteği gönder</button>
+          <span class="form-note" id="formNote" role="status"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
 
-        window.addEventListener('scroll', () => {
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                if (scrollY >= (sectionTop - 200)) {
-                    current = section.getAttribute('id');
-                }
-            });
+<footer>
+  <div class="wrap foot">
+    <div class="foot-brand"><img src="images/kablantech-logo.png" alt="KABLANTECH" width="160" height="52" loading="lazy"><span>&copy; <span id="year">2026</span> Abdullah Kablan, KABLANTECH. Tüm hakları saklıdır.</span></div>
+    <nav aria-label="Alt menü">
+      <a href="#hakkimda">Hakkımda</a>
+      <a href="#projeler">Projeler</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+  </div>
+</footer>
 
-            navLinks.forEach(link => {
-                link.classList.remove('text-primary');
-                link.classList.add('text-gray-600');
-                if (link.getAttribute('href') === `#${current}`) {
-                    link.classList.remove('text-gray-600');
-                    link.classList.add('text-primary');
-                }
-            });
-        });
-    </script>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Görsel önizleme">
+  <img id="lbImg" src="" alt="">
+  <button class="lb-close" id="lbClose" aria-label="Kapat"><i class="fas fa-xmark"></i></button>
+  <button class="lb-prev" id="lbPrev" aria-label="Önceki görsel"><i class="fas fa-chevron-left"></i></button>
+  <button class="lb-next" id="lbNext" aria-label="Sonraki görsel"><i class="fas fa-chevron-right"></i></button>
+  <span class="lb-count" id="lbCount"></span>
+</div>
 
-    <style>
-        .nav-link, .mobile-nav-link {
-            @apply text-gray-600 hover:text-primary transition-colors duration-300;
-        }
-        
-        .mobile-nav-link {
-            @apply block px-3 py-2 text-base font-medium;
-        }
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
 
-        .project-image {
-            transition: transform 0.3s ease, filter 0.3s ease;
-        }
+// Nav background + mobile menu
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('scrolled', scrollY > 20);
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
-        .project-image:hover {
-            transform: scale(1.02);
-            filter: brightness(1.1);
-        }
+const menuBtn = document.getElementById('menuBtn'), navLinks = document.getElementById('navLinks');
+menuBtn.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open);
+  nav.classList.toggle('scrolled', open || scrollY > 20);
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false);
+}));
 
-        #imageModal {
-            backdrop-filter: blur(5px);
-        }
+// Active section in nav
+const links = [...navLinks.querySelectorAll('a:not(.btn)')];
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+  });
+}, {rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s => io.observe(s));
 
-        #modalImage {
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-        }
-    </style>
+// Client logos marquee: fill the track with copies, then loop at -50%
+(function(){
+  const m = document.getElementById('marquee');
+  if (!m || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const track = m.querySelector('.marquee-track'), group = track.querySelector('.logo-group');
+  function build(){
+    track.querySelectorAll('.clone').forEach(c => c.remove());
+    const gw = group.getBoundingClientRect().width;
+    if (!gw) return;
+    const copies = Math.max(1, Math.ceil(m.clientWidth / gw));
+    const total = copies * 2;
+    for (let i = 1; i < total; i++){
+      const c = group.cloneNode(true);
+      c.classList.add('clone'); c.setAttribute('aria-hidden','true');
+      c.querySelectorAll('a').forEach(a => a.tabIndex = -1);
+      track.appendChild(c);
+    }
+    m.style.setProperty('--dur', (gw * copies / 45) + 's');
+    m.classList.add('run');
+  }
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(build, 200); });
+  if (document.readyState === 'complete') build(); else addEventListener('load', build);
+})();
+
+// Project filters
+const filterBtns = document.querySelectorAll('.filters button');
+filterBtns.forEach(btn => btn.addEventListener('click', () => {
+  filterBtns.forEach(b => b.setAttribute('aria-pressed', b === btn));
+  const f = btn.dataset.filter;
+  document.querySelectorAll('#projectGrid .card, #projectGrid .feature').forEach(c => c.hidden = f !== 'all' && c.dataset.cat !== f);
+}));
+
+// Lightbox
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCount = document.getElementById('lbCount');
+const lbPrev = document.getElementById('lbPrev'), lbNext = document.getElementById('lbNext');
+let gallery = [], idx = 0, opener = null;
+function show(i){
+  idx = (i + gallery.length) % gallery.length;
+  lbImg.src = gallery[idx];
+  const multi = gallery.length > 1;
+  lbPrev.style.display = lbNext.style.display = multi ? '' : 'none';
+  lbCount.textContent = multi ? `${idx + 1} / ${gallery.length}` : '';
+}
+document.querySelectorAll('[data-gallery]').forEach(t => t.addEventListener('click', () => {
+  gallery = t.dataset.gallery.split(','); opener = t;
+  lbImg.alt = t.querySelector('img').alt;
+  show(0); lb.classList.add('open'); document.body.style.overflow = 'hidden';
+  document.getElementById('lbClose').focus();
+}));
+function closeLb(){ lb.classList.remove('open'); document.body.style.overflow = ''; opener && opener.focus(); }
+document.getElementById('lbClose').addEventListener('click', closeLb);
+lbPrev.addEventListener('click', () => show(idx - 1));
+lbNext.addEventListener('click', () => show(idx + 1));
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLb();
+  if (e.key === 'ArrowLeft' && gallery.length > 1) show(idx - 1);
+  if (e.key === 'ArrowRight' && gallery.length > 1) show(idx + 1);
+});
+
+// Quote form -> mailto
+document.getElementById('quoteForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, note = document.getElementById('formNote');
+  if (!f.name.value.trim() || !f.message.value.trim()) {
+    note.textContent = 'Ad soyad ve proje açıklaması gerekli.';
+    (f.name.value.trim() ? f.message : f.name).focus();
+    return;
+  }
+  const subject = `Teklif isteği: ${f.type.value}`;
+  const body = `Ad soyad: ${f.name.value}\nİşletme: ${f.company.value || '-'}\nProje türü: ${f.type.value}\n\n${f.message.value}`;
+  location.href = `mailto:kablanabdullah1@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  note.textContent = 'E-posta uygulamanız açılıyor.';
+});
+</script>
 </body>
-</html> 
+</html>
